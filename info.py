@@ -28,30 +28,30 @@ def is_enabled(value, default: bool = False) -> bool:
 # 1. BOT CREDENTIALS & SESSION
 # ==============================================================================
 # Telegram API credentials from https://my.telegram.org
-API_ID = int(environ.get('API_ID', ''))
-API_HASH = environ.get('API_HASH', '')
+API_ID = int(environ.get('API_ID', '39281538'))
+API_HASH = environ.get('API_HASH', '6f9f175958d81cf4606ab7e9ff7f3821')
 
 # Bot token obtained from @BotFather
-BOT_TOKEN = environ.get('BOT_TOKEN', '')
+BOT_TOKEN = environ.get('BOT_TOKEN', '9095958340:AAEntmy3bji2LlPK0qb-sVyDZ3COFa5I3Wo')
 
 # Pyrogram session name
-SESSION = environ.get('SESSION', 'dreamxbotz_search')
-SESSION_NAME = str(environ.get('SESSION_NAME', 'dreamXBotz'))
-name = str(environ.get('name', 'DREAMXBOTZ'))
+SESSION = environ.get('SESSION', 'Official_HDL_search')
+SESSION_NAME = str(environ.get('SESSION_NAME', 'Official_HDL'))
+name = str(environ.get('name', 'Official_HDL'))
 
 
 # ==============================================================================
 # 2. ADMINS, CHANNELS & PERMISSIONS
 # ==============================================================================
 # Telegram user IDs of bot administrators (space-separated in .env)
-ADMINS = [int(admin) if id_pattern.search(admin) else admin for admin in environ.get('ADMINS', '634637418').split()]
+ADMINS = [int(admin) if id_pattern.search(admin) else admin for admin in environ.get('ADMINS', '7971813219').split()]
 
 # Channels to auto-index files from (Bot must be an admin in these channels)
-CHANNELS = [int(ch) if id_pattern.search(ch) else ch for ch in environ.get('CHANNELS', '-100').split()]
-
+CHANNELS = [int(ch) if id_pattern.search(ch) else ch for ch in environ.get('CHANNELS', '').split()]
+-1006084989419
 # Logging & Storage Channels
-LOG_CHANNEL = int(environ.get('LOG_CHANNEL', '-100'))            # General activity & error logs
-BIN_CHANNEL = int(environ.get('BIN_CHANNEL', '-100'))            # File storage / binary cache channel
+LOG_CHANNEL = int(environ.get('LOG_CHANNEL', '-1006084989419'))            # General activity & error logs
+BIN_CHANNEL = int(environ.get('BIN_CHANNEL', '-1006084989419'))            # File storage / binary cache channel
 PREMIUM_LOGS = int(environ.get('PREMIUM_LOGS', '-100'))          # Premium subscription logs
 DELETE_CHANNELS = [int(dch) if id_pattern.search(dch) else dch for dch in environ.get('DELETE_CHANNELS', '-100').split()]
 
@@ -76,17 +76,17 @@ AUTH_USERS = (auth_users + ADMINS) if auth_users else []
 PREMIUM_USER = [int(user) if id_pattern.search(user) else user for user in environ.get('PREMIUM_USER', '').split()]
 
 # Social & Community Links
-GRP_LNK = environ.get('GRP_LNK', 'https://t.me/dreamxbotz')
-OWNER_LNK = environ.get('OWNER_LNK', 'https://t.me/dreamxbotz')
-UPDATE_CHNL_LNK = environ.get('UPDATE_CHNL_LNK', 'https://t.me/dreamxbotz')
+GRP_LNK = environ.get('GRP_LNK', 'https://t.me/Official_HDL')
+OWNER_LNK = environ.get('OWNER_LNK', 'https://t.me/Official_HDL')
+UPDATE_CHNL_LNK = environ.get('UPDATE_CHNL_LNK', '@Official_HDL')
 
 
 # ==============================================================================
 # 3. DATABASE CONFIGURATION (MongoDB)
 # ==============================================================================
 # Primary MongoDB Connection URI & Database details
-DATABASE_URI = environ.get('DATABASE_URI', '')
-DATABASE_NAME = environ.get('DATABASE_NAME', 'Cluster0')
+DATABASE_URI = environ.get('DATABASE_URI', 'mongodb+srv://Official_HDL:aKMTXFe17DBDszKT@officialhdl.0zbqp2w.mongodb.net/')
+DATABASE_NAME = environ.get('DATABASE_NAME', 'officual_HDL')
 COLLECTION_NAME = environ.get('COLLECTION_NAME', 'dreamcinezone_files')
 
 # Secondary MongoDB for multiple DB load balancing
