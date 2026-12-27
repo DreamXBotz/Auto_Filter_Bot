@@ -47,7 +47,7 @@ name = str(environ.get('name', 'DREAMXBOTZ'))
 ADMINS = [int(admin) if id_pattern.search(admin) else admin for admin in environ.get('ADMINS', '5215993250 5550226224').split()]
 
 # Channels to auto-index files from (Bot must be an admin in these channels)
-CHANNELS = [int(ch) if id_pattern.search(ch) else ch for ch in environ.get('CHANNELS', '-1002635971482 -1003880387744').split()]
+CHANNELS = [int(ch) if id_pattern.search(ch) else ch for ch in environ.get('CHANNELS', '-1002635971482 ').split()]
 
 # Logging & Storage Channels
 LOG_CHANNEL = int(environ.get('LOG_CHANNEL', '-1005679456257'))            # General activity & error logs
@@ -76,9 +76,9 @@ AUTH_USERS = (auth_users + ADMINS) if auth_users else []
 PREMIUM_USER = [int(user) if id_pattern.search(user) else user for user in environ.get('PREMIUM_USER', '').split()]
 
 # Social & Community Links
-GRP_LNK = environ.get('GRP_LNK', '')
+GRP_LNK = environ.get('GRP_LNK', 'https://t.me/+Whsv8na-EBdiZWRl')
 OWNER_LNK = environ.get('OWNER_LNK', 'https://t.me/Shankar_pattar1432')
-UPDATE_CHNL_LNK = environ.get('UPDATE_CHNL_LNK', '')
+UPDATE_CHNL_LNK = environ.get('UPDATE_CHNL_LNK', 'https://t.me/+Whsv8na-EBdiZWRl')
 
 
 # ==============================================================================
