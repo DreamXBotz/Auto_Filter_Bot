@@ -16,10 +16,9 @@ from utils import temp
 from Script import script
 from plugins import web_server, check_expired_premium, keep_alive
 from dreamxbotz.Bot import dreamxbotz
-from dreamxbotz.util.keepalive import ping_server
 from dreamxbotz.Bot.clients import initialize_clients
 from PIL import Image
-
+import aiohttp 
 Image.MAX_IMAGE_PIXELS = 500_000_000
 
 logger = logging.getLogger(__name__)
@@ -51,6 +50,26 @@ def get_plugins_names(plugins_dir="plugins"):
         for file in sorted(plugins_path.rglob("*.py"))
         if file.name != "__init__.py"
     ]
+
+async def keep_alive_ping():
+    """Ping an explicitly configured public URL; avoid a malformed hard-coded URL."""
+    ping_url = os.environ.get('KEEPALIVE_URL', 'https://auto-filter-bot-h8or.onrender.com/').strip()
+    if ping_url and not ping_url.startswith(('https://', 'http://')):
+        ping_url = 'https://' + ping_url
+    if ping_url:
+        from urllib.parse import urlsplit, urlunsplit
+        parsed_ping = urlsplit(ping_url)
+        if parsed_ping.path in ('', '/'):
+            ping_url = urlunsplit((parsed_ping.scheme, parsed_ping.netloc, '/healthz', '', ''))
+    while True:
+        if ping_url:
+            try:
+                async with aiohttp.ClientSession() as session:
+                    async with session.get(ping_url, timeout=aiohttp.ClientTimeout(total=15)) as resp:
+                        logging.info('Keepalive ping returned HTTP %s', resp.status)
+            except Exception as e:
+                logging.warning('Keepalive ping failed: %s', e)
+        await asyncio.sleep(60)
 
 async def dreamxbotz_start():
     logger.info('\n\nInitializing DreamxBotz')
@@ -97,7 +116,7 @@ async def dreamxbotz_start():
     bind_address = "0.0.0.0"
     await web.TCPSite(app, bind_address, PORT).start()
     asyncio.create_task(keep_alive())
-
+    
     try:
         await idle()
     finally:
