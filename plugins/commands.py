@@ -380,3 +380,13 @@ async def start(client, message):
                         try:
                             f_caption=DREAMX_CAPTION.format(file_name= '' if title is None else title, file_size='' if size is None else size, file_caption='' if f_caption is None else f_caption)
                         except Exception as e :
+                    if DREAMX_CAPTION:
+                        try:
+                            f_caption = DREAMX_CAPTION.format(
+                                file_name='' if title is None else title,
+                                file_size='' if size is None else size,
+                                file_caption='' if f_caption is None else f_caption
+                            )
+                        except Exception as e:
+                            logger.warning("Failed to format caption: %s", e)
+                            f_caption = clean_filename(files1.file_name)
