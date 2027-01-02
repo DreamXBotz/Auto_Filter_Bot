@@ -12,7 +12,7 @@ from utils import get_size, clean_filename
 
 # Years shown in the picker. Keep this range updated as new years arrive.
 LATEST_YEAR = 2026
-EARLIEST_YEAR = 1980
+EARLIEST_YEAR = 1950
 RESULT_LIMIT = 50
 
 
